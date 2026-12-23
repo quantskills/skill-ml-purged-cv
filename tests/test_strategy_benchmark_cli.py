@@ -9,7 +9,10 @@ from purged_kfold_validation.strategy_cli import main
 
 
 def _sessions(count: int) -> np.ndarray:
-    return np.datetime64("2025-01-01", "D") + np.arange(count).astype("timedelta64[D]")
+    return np.asarray(
+        np.datetime64("2025-01-01", "D") + np.arange(count).astype("timedelta64[D]"),
+        dtype="datetime64[D]",
+    )
 
 
 def test_strategy_cli_demo_returns_standard_json(capsys: object) -> None:
