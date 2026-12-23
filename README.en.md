@@ -2,20 +2,18 @@
 
 [简体中文](README.md)
 
-## Overview
-
 审计任意金融特征、可训练时序模型或候选策略收益，并执行防泄漏的 Purged K-Fold、Embargo、CPCV、Causal Walk-Forward、PBO、DSR、Governed Holdout 与 Temporal Forward Evidence。用于检查未来函数、信息区间重叠、特征可用时间和血缘、Fold-Local 预处理、CPCV Path 稳健性、策略选择过拟合、预测是否在标签成熟前登记，以及在接受金融模型或策略前生成结构化验证证据。
 
 ## Usage
 
-Read [SKILL.md](SKILL.md) before using this project. Keep the repository directory intact and follow the runtime-specific loader files included by the project.
+Read the [SKILL.md](SKILL.md) for the input schema, parameter choices, commands and expected outputs. Follow the examples in the [project guide](README.md) with data you are authorized to use. Verify timestamps, coverage, units and missing values before interpreting a result.
 
-## Scope and limitations
+## Limitations
 
-This is a QuantSkills community project. It is intended for research and education. Check the declared data sources, assumptions, parameters and limitations before use. It does not provide investment advice or guaranteed results.
+This community project supports research and education. Its results depend on data availability, assumptions and sample selection. Historical results cannot establish future returns. This is not investment advice.
 
-## Maintainer
+## Distribution and maintenance
 
-The repository contributors maintain the project. QuantSkills publication maintenance is performed by [abgyjaguo](https://github.com/abgyjaguo).
+This distribution uses [GPL-3.0-only](LICENSE). The original [MIT](LICENSE-MIT) terms and attribution remain in effect for the upstream material. Third-party data and dependencies retain their own terms. The QuantSkills release is maintained by [abgyjaguo](https://github.com/abgyjaguo).
 
-Reviewed source commit: `77248733400b4cf611bb0f528f6c5cac07a27e78`
+[Runtime instructions for Cursor, Claude Code, Codex, Hermes and OpenClaw](agents/portable-loader.md)

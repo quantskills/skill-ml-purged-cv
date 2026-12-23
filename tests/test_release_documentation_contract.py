@@ -55,7 +55,8 @@ def test_chinese_readme_covers_complete_public_workflow() -> None:
 
     assert "Markdown 是否会生效" not in readme
     assert "tickets 如何拆分" not in readme
-    assert "[MIT License](LICENSE)" in readme
+    assert "[GPL-3.0-only](LICENSE)" in readme
+    assert "[MIT](LICENSE-MIT)" in readme
 
 
 def test_skill_metadata_and_progressive_references_cover_v090() -> None:
@@ -65,7 +66,8 @@ def test_skill_metadata_and_progressive_references_cover_v090() -> None:
         line.split(":", 1) for line in frontmatter_text.splitlines() if ":" in line
     )
     frontmatter = {key.strip(): value.strip() for key, value in frontmatter.items()}
-    assert set(frontmatter) == {"name", "description"}
+    assert set(frontmatter) == {"name", "description", "license"}
+    assert frontmatter["license"] == "GPL-3.0-only"
     assert frontmatter["name"] == "skill-ml-purged-cv"
     for trigger in (
         "Purged K-Fold",

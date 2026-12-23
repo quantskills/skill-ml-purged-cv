@@ -7,8 +7,8 @@ name = "purged-kfold-validation"
 version = "0.9.0"
 description = "Leakage-safe financial validation evidence with Purged K-Fold, deterministic CPCV paths, causal Walk-Forward, and PIT provenance."
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "LICENSE-MIT"]
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
 

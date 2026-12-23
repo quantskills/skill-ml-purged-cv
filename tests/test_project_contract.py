@@ -29,9 +29,13 @@ def test_public_skill_entrypoint_is_separate_from_developer_instructions() -> No
     assert "`AGENTS.md` 仅用于开发、测试和发布本仓库" in readme
 
 
-def test_distribution_declares_mit_license() -> None:
+def test_distribution_preserves_original_mit_notice_and_declares_gpl() -> None:
     root = Path(__file__).resolve().parents[1]
     metadata = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert metadata["project"]["license"] == "MIT"
-    assert metadata["project"]["license-files"] == ["LICENSE"]
+    assert metadata["project"]["license"] == "GPL-3.0-only"
+    assert metadata["project"]["license-files"] == ["LICENSE", "LICENSE-MIT"]
+    assert "GNU GENERAL PUBLIC LICENSE" in (root / "LICENSE").read_text(encoding="utf-8")
+    original = (root / "LICENSE-MIT").read_text(encoding="utf-8")
+    assert "Copyright (c) 2026 quantskills contributors" in original
+    assert "Permission is hereby granted" in original
