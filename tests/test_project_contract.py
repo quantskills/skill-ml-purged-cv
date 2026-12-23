@@ -35,7 +35,9 @@ def test_distribution_preserves_original_mit_notice_and_declares_gpl() -> None:
 
     assert metadata["project"]["license"] == "GPL-3.0-only"
     assert metadata["project"]["license-files"] == ["LICENSE", "LICENSE-MIT"]
-    assert "GNU GENERAL PUBLIC LICENSE" in (root / "LICENSE").read_text(encoding="utf-8")
+    assert "GNU GENERAL PUBLIC LICENSE" in (root / "LICENSE").read_text(
+        encoding="utf-8"
+    )
     original = (root / "LICENSE-MIT").read_text(encoding="utf-8")
     assert "Copyright (c) 2026 quantskills contributors" in original
     assert "Permission is hereby granted" in original

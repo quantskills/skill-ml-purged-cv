@@ -22,7 +22,9 @@ from purged_kfold_validation import (
 
 def _sessions(count: int) -> np.ndarray:
     start = np.datetime64("2024-01-01", "D")
-    return start + np.arange(count).astype("timedelta64[D]")
+    return np.asarray(
+        start + np.arange(count).astype("timedelta64[D]"), dtype="datetime64[D]"
+    )
 
 
 def _panel(count: int = 80) -> DensePricePanel:

@@ -41,14 +41,14 @@ def test_explicit_multiindex_mapping_uses_the_canonical_evaluation_path() -> Non
         name="session",
     )
     index = pd.MultiIndex.from_product([axis, ["A", "B"]], names=["session", "asset"])
-    sessions = pd.DatetimeIndex(index.get_level_values("session"))
+    session_index = pd.DatetimeIndex(index.get_level_values("session"))
     frame = pd.DataFrame(
         {
             "sample_id": [f"s{index}" for index in range(8)],
             "interval_start": index.get_level_values("session"),
             "interval_end": index.get_level_values("session"),
-            "decision_time": sessions + pd.Timedelta(hours=12),
-            "available_at": sessions + pd.Timedelta(hours=9),
+            "decision_time": session_index + pd.Timedelta(hours=12),
+            "available_at": session_index + pd.Timedelta(hours=9),
             "x1": np.arange(8, dtype=float),
             "x2": np.arange(8, 16, dtype=float),
             "target": np.array([0.0, 1.0] * 4),
